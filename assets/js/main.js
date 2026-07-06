@@ -263,4 +263,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    /* ==========================================
+       CARROSSEL FEEDBACKS (Botões)
+       ========================================== */
+    const feedbackCarousel = document.getElementById('feedback-carousel');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+
+    if (feedbackCarousel && prevBtn && nextBtn) {
+        const scrollAmount = 350; // Largura aproximada de um card + gap
+        
+        prevBtn.addEventListener('click', () => {
+            feedbackCarousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            feedbackCarousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+    }
+
 });
