@@ -1,16 +1,16 @@
 /* ==========================================================================
-   VARIÃƒÂVEIS GLOBAIS E RESET
+   VARIÃƒÂ VEIS GLOBAIS E RESET
    ========================================================================== */
 :root {
-    /* Paleta de Cores Premium */
+    /* Paleta de Cores Premium (Dark Luxury) */
     --color-white: #FFFFFF;
-    --color-off-white: #F9F7F3;
-    --color-black: #1C1C1C;
-    --color-dark-gray: #333333;
-    --color-gray: #595959;
-    --color-light-gray: #EAEAEA;
-    --color-accent: #D8BBA1; /* Champagne / RosÃƒÂ© suave */
-    --color-accent-dark: #C4A48A;
+    --color-off-white: #111111; /* Fundo secundário (Carvão) */
+    --color-black: #050505; /* Fundo primário (Preto Profundo) */
+    --color-dark-gray: #E0E0E0; /* Títulos secundários */
+    --color-gray: #A0A0A0; /* Texto corrido */
+    --color-light-gray: #222222; /* Bordas e divisórias */
+    --color-accent: #D4AF37; /* Dourado / Champagne */
+    --color-accent-dark: #B5952F;
     
     /* Tipografia */
     --font-heading: 'Playfair Display', serif;
@@ -49,7 +49,7 @@ body {
     font-size: 1.6rem;
     color: var(--color-gray);
     line-height: 1.6;
-    background-color: var(--color-white);
+    background-color: var(--color-black); /* Fundo Escuro */
     overflow-x: hidden;
 }
 
@@ -58,8 +58,8 @@ body {
    ========================================================================== */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    color: var(--color-black);
-    font-weight: 400;
+    color: var(--color-white); /* Títulos em branco no fundo escuro */
+    font-weight: 300; /* Mais fino = mais elegante */
     line-height: 1.2;
 }
 
@@ -107,15 +107,18 @@ img {
 }
 
 .section-title {
-    font-size: 4.2rem;
-    margin-bottom: 15px;
+    font-size: 4.8rem; /* Títulos maiores */
+    margin-bottom: 20px;
+    font-weight: 300;
 }
 
 .section-subtitle {
-    font-size: 1.8rem;
-    color: var(--color-gray);
+    font-size: 1.2rem;
+    color: var(--color-accent);
     max-width: 600px;
     margin: 0 auto;
+    text-transform: uppercase;
+    letter-spacing: 4px; /* Pegada editorial */
 }
 
 /* BotÃƒÂµes */
@@ -135,16 +138,16 @@ img {
 }
 
 .btn-primary {
-    background-color: var(--color-accent);
-    color: var(--color-white);
+    background-color: transparent;
+    color: var(--color-accent);
     border: 1px solid var(--color-accent);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-accent-dark);
-    border-color: var(--color-accent-dark);
+    background-color: var(--color-accent);
+    color: var(--color-black);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15);
 }
 
 .btn-outline {
@@ -185,10 +188,9 @@ img {
 
 .navbar.scrolled {
     padding: 15px 0;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px); /* Glassmorphism */
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: var(--shadow-sm);
+    background: rgba(5, 5, 5, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 30px rgba(0,0,0,0.5);
 }
 
 .navbar-container {
@@ -199,14 +201,14 @@ img {
 
 .logo {
     font-family: var(--font-heading);
-    font-size: 2.4rem;
-    font-weight: 600;
-    letter-spacing: 2px;
+    font-size: 2.8rem;
+    font-weight: 700;
     color: var(--color-white);
+    letter-spacing: 2px;
 }
 
 .navbar.scrolled .logo {
-    color: var(--color-black);
+    color: var(--color-accent);
 }
 
 .nav-links {
@@ -224,7 +226,7 @@ img {
 }
 
 .navbar.scrolled .nav-links li a {
-    color: var(--color-black);
+    color: var(--color-white);
 }
 
 .nav-links li a::after {
@@ -252,7 +254,7 @@ img {
 }
 
 .navbar.scrolled .mobile-menu-btn {
-    color: var(--color-black);
+    color: var(--color-accent);
 }
 
 /* ==========================================================================
@@ -343,7 +345,7 @@ img {
 .emotional-quote {
     font-family: var(--font-heading);
     font-size: 3.6rem;
-    color: var(--color-black);
+    color: var(--color-accent); /* Dourado para destacar no fundo preto */
     line-height: 1.4;
     max-width: 800px;
     margin: 0 auto 60px auto;
@@ -423,24 +425,23 @@ img {
 }
 
 .counter-item {
-    background: var(--color-white);
-    padding: 20px 15px; /* Cards menores */
-    border-radius: var(--radius-md);
+    background: transparent;
+    padding: 20px 15px;
     text-align: center;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid rgba(0,0,0,0.03);
+    border: none;
+    border-bottom: 1px solid var(--color-light-gray); /* Linha fina e elegante */
     transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .counter-item:hover {
-    transform: translateY(-8px) scale(1.02); /* Efeito mais orgânico e vivo */
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transform: translateY(-8px);
+    border-color: var(--color-accent);
 }
 
 .counter-number {
     font-family: var(--font-heading);
     font-size: 3.5rem; /* Números um pouco menores para caber no card menor */
-    color: var(--color-primary);
+    color: var(--color-accent);
     line-height: 1;
     display: inline-block;
     font-weight: 500;
@@ -449,7 +450,7 @@ img {
 .counter-item span {
     font-family: var(--font-heading);
     font-size: 3.5rem;
-    color: var(--color-primary);
+    color: var(--color-accent);
 }
 
 .counter-label {
@@ -463,8 +464,28 @@ img {
 }
 
 /* ==========================================================================
-   SERVIÃƒâ€¡OS
+   SERVIÇOS
    ========================================================================== */
+.services-section {
+    position: relative;
+    background-image: url('../img/PRODUTOS/SaveClip.App_729729225_18595009909030728_3285453634271851774_n.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: 1;
+}
+
+.services-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.88); /* Overlay bem escuro para o texto "Meus blushes" não atrapalhar a leitura da seção */
+    z-index: -1;
+}
+
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -472,19 +493,17 @@ img {
 }
 
 .service-card {
-    background: var(--color-white);
+    background: transparent;
     padding: 50px 40px;
     text-align: center;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
     transition: var(--transition-fast);
-    border: 1px solid transparent;
+    border: 1px solid var(--color-light-gray);
+    border-radius: 0; /* Sem arredondamentos para mais elegância */
 }
 
 .service-card:hover {
     transform: translateY(-10px);
-    box-shadow: var(--shadow-md);
-    border-color: rgba(216, 187, 161, 0.3);
+    border-color: var(--color-accent);
 }
 
 .service-icon {
@@ -678,9 +697,9 @@ img {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: var(--color-white);
-    color: var(--color-primary);
-    border: none;
+    background: transparent;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
     width: 50px;
     height: 50px;
     border-radius: 50%;
@@ -695,8 +714,8 @@ img {
 }
 
 .carousel-btn:hover {
-    background: var(--color-primary);
-    color: var(--color-white);
+    background: var(--color-accent);
+    color: var(--color-black);
     transform: translateY(-50%) scale(1.1);
 }
 
@@ -728,10 +747,10 @@ img {
 }
 
 .feedback-card {
-    background: var(--color-white);
-    padding: 40px;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    background: transparent;
+    padding: 40px 30px;
+    border: 1px solid var(--color-light-gray);
+    border-radius: 0;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -764,6 +783,27 @@ img {
 /* ==========================================================================
    DIFERENCIAIS
    ========================================================================== */
+.differentials-section {
+    position: relative;
+    background-image: url('../img/PRODUTOS/SaveClip.App_716310326_18590252938030728_3404186443356882018_n.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efeito Parallax Luxuoso */
+    color: var(--color-white);
+    z-index: 1;
+}
+
+.differentials-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85); /* Overlay super escuro para o texto ler bem */
+    z-index: -1;
+}
+
 .differentials-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -890,7 +930,7 @@ img {
     padding: 20px 0;
     font-family: var(--font-heading);
     font-size: 2.2rem;
-    color: var(--color-black);
+    color: var(--color-white);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -1145,14 +1185,14 @@ img {
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--color-white);
+        background: var(--color-black);
         flex-direction: column;
         align-items: center;
         gap: 0;
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.4s ease;
-        box-shadow: var(--shadow-md);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
     
     .nav-links.active {
@@ -1163,11 +1203,11 @@ img {
         width: 100%;
         text-align: center;
         padding: 15px 0;
-        border-bottom: 1px solid var(--color-light-gray);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
     }
     
     .nav-links li a {
-        color: var(--color-black);
+        color: var(--color-white);
     }
     
     .mobile-menu-btn { display: block; }
@@ -1196,14 +1236,46 @@ img {
     .differentials-grid { grid-template-columns: 1fr; }
     
     /* Ajuste da seção emocional para celulares pequenos */
-    .emotional-center { min-width: 100%; }
-    .emotional-flex .side-image { min-width: 100%; }
+    .emotional-flex { 
+        display: grid; 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+    }
+    .emotional-center { 
+        order: -1; /* Força a frase e a foto principal para o topo */
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 100%; 
+    }
+    .emotional-flex .side-image { 
+        min-width: 100%; 
+        margin: 0; 
+    }
+    .emotional-quote { font-size: 2.2rem; margin-bottom: 20px; padding: 0 10px; }
     
-    .feedback-item { min-width: 250px; } /* Ajuste de largura mínima */
+    .section-subtitle { letter-spacing: 2px; } /* Evita quebra de linha feia */
+    
+    .feedback-item { min-width: 280px; } /* Ajuste de largura mínima */
     .cta-title { font-size: 3.2rem; }
     .cta-section { padding: 100px 0; } /* Ajuste de altura para mobile */
     
     .ba-slider { aspect-ratio: 1/1; }
+}
+
+/* ==========================================================================
+   EFEITO DE GRÃO (NOISE OVERLAY)
+   ========================================================================== */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
 }
 
 
@@ -1221,7 +1293,7 @@ img {
 }
 
 @media (max-width: 768px) {
-    .emotional-flex { flex-wrap: wrap; }
+    /* Removido o flex-wrap conflitante que quebrava o grid mobile */
 }
 
 .emotional-flex .side-image { 
@@ -1269,4 +1341,26 @@ img {
     box-shadow: 0 20px 50px rgba(0,0,0,0.2);
     animation: floatLux 6s ease-in-out infinite; 
     object-fit: cover;
+}
+
+/* ==========================================================================
+   CORREÇÃO DE RESPONSIVIDADE (FORÇADO NO FINAL DO ARQUIVO)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .emotional-flex {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+    .emotional-center {
+        order: -1 !important;
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+    .emotional-flex .side-image {
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
 }
