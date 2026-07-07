@@ -438,7 +438,7 @@ img {
     border-color: var(--color-accent);
 }
 
-.counter-number {
+.counter-item .counter-number {
     font-family: var(--font-heading);
     font-size: 3.5rem; /* Números um pouco menores para caber no card menor */
     color: var(--color-accent);
@@ -453,8 +453,9 @@ img {
     color: var(--color-accent);
 }
 
-.counter-label {
+.counter-item .counter-label {
     display: block;
+    font-family: var(--font-body);
     font-size: 1.1rem; /* Fonte menor */
     text-transform: uppercase;
     letter-spacing: 1px;
