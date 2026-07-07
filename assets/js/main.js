@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Limitar entre 0 e 100
             position = Math.max(0, Math.min(position, 100));
             
-            baImgBeforeWrapper.style.width = position + '%';
+            baImgBeforeWrapper.style.clipPath = `polygon(0 0, ${position}% 0, ${position}% 100%, 0 100%)`;
             baSliderHandle.style.left = position + '%';
         };
 

@@ -873,15 +873,10 @@ img {
     position: absolute;
     top: 0;
     left: 0;
-    width: 50%; /* Inicial */
+    width: 100%;
     height: 100%;
     overflow: hidden;
-    border-right: 2px solid var(--color-white);
-}
-
-.ba-img-before {
-    width: 800px; /* Largura total da div pai base */
-    max-width: none; /* Importante para nÃƒÂ£o comprimir a imagem */
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
 }
 
 .ba-slider-handle {
@@ -896,6 +891,18 @@ img {
     align-items: center;
     justify-content: center;
     z-index: 10;
+}
+
+.ba-slider-handle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--color-white);
+    margin-left: -1px;
+    z-index: -1;
 }
 
 .ba-slider-arrows {
